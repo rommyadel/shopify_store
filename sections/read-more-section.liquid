@@ -1,0 +1,69 @@
+<div class="custom-readmore-section" style="text-align: center; padding: 2rem 1rem;">
+  <h1 class="readmore-title" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;">
+    {{ section.settings.title }}
+  </h1>
+
+  <div id="readMoreContent-{{ section.id }}" style="display: none; margin-top: 1.5rem; text-align: justify;">
+    {{ section.settings.content }}
+  </div>
+  
+ <b> <a id="readMoreBtn-{{ section.id }}" href="javascript:void(0)" class="read-more-btn" role="button" aria-expanded="false" aria-controls="readMoreContent-{{ section.id }}" style="cursor: pointer; text-decoration: none; display: inline-block;">
+    {{ section.settings.button_text_show }}
+  </a></b>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const content = document.getElementById("readMoreContent-{{ section.id }}");
+    const btn = document.getElementById("readMoreBtn-{{ section.id }}");
+    const showText = '{{ section.settings.button_text_show | escape }}';
+    const hideText = '{{ section.settings.button_text_hide | escape }}';
+
+    if (btn && content) {
+      btn.addEventListener("click", function(event) {
+        event.preventDefault(); // Prevent default anchor behavior
+        const isHidden = content.style.display === "none" || content.style.display === "";
+        content.style.display = isHidden ? "block" : "none";
+        btn.textContent = isHidden ? hideText : showText;
+        btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Read More H1",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "H1"
+    },
+    {
+      "type": "text",
+      "id": "button_text_show",
+      "label": "Button Text (Show More)",
+      "default": "Read More +"
+    },
+    {
+      "type": "text",
+      "id": "button_text_hide",
+      "label": "Button Text (Read Less -)",
+      "default": "Read Less -"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content to Show on Click",
+      "default": "<p>This is placeholder text that you can modify from the settings.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Read More H1"
+    }
+  ]
+}
+{% endschema %}

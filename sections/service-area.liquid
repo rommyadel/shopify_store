@@ -1,0 +1,155 @@
+{% schema %}
+{
+  "name": "Service Area",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Service Area"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Description"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Get in Touch"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "textarea",
+      "id": "areas",
+      "label": "Areas & ZIP Codes",
+      "default": "Areas & ZIP Codes"
+    },
+    {
+      "type": "textarea",
+      "id": "map_html",
+      "label": "Custom Map HTML",
+      "info": "Enter custom HTML code for the map (e.g., image with map or div structure)",
+      "default": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1179.365123456789!2d-80.191788!3d25.761681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b0a20b9b9b9b%3A0x1234567890abcdef!2sMiami%2C+FL!5e0!3m2!1sen!2sus!4v1691148800\" width=\"400\" height=\"300\" frameborder=\"0\" style=\"border:0;\" allowfullscreen=\"\" aria-hidden=\"false\" tabindex=\"0\"></iframe>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Service Area",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="service-area-section">
+  <div class="service-content">
+    <h2>{{ section.settings.title | split: 'in' | first }}</h2>
+    <p>{{ section.settings.description }}</p>
+    <a href="{{ section.settings.button_link }}" class="btn">{{ section.settings.button_text }}</a>
+  </div>
+  <div class="areas-map-container">
+    <div class="areas-list">
+      <h3>Areas & ZIP Codes</h3>
+      {% assign areas = section.settings.areas | split: '\n' %}
+      <ul>
+        {% for area in areas %}
+          <li>{{ area | strip }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="map-container">
+      {{ section.settings.map_html | raw }}
+    </div>
+  </div>
+</div>
+
+<style>
+.service-area-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.service-content {
+  flex: 1;
+}
+
+.service-content h2 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.highlight {
+  color: #000;
+  font-weight: normal;
+}
+
+.service-content p {
+  font-size: 1.1em;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #000;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.areas-map-container {
+  display: flex;
+  flex: 1;
+  padding-left: 20px;
+}
+
+.areas-list {
+  flex: 1;
+}
+
+.areas-list h3 {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+.areas-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.areas-list li {
+  font-size: 1em;
+  margin-bottom: 5px;
+}
+
+.map-container {
+  flex: 1;
+  height: 300px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .service-area-section {
+    flex-direction: column;
+    text-align: center;
+  }
+  .areas-map-container {
+    flex-direction: column;
+    padding-left: 0;
+    margin-top: 20px;
+  }
+  .map-container {
+    height: 200px;
+  }
+}
+</style>

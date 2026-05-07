@@ -1,0 +1,220 @@
+{% comment %} Load Font Awesome CSS {% endcomment %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div class="icon-boxes-section">
+  <h2 class="section-title">{{ section.settings.section_title }}</h2>
+  <div class="icon-boxes-container">
+    <div class="icon-box">
+      <div class="icon-wrapper">
+        <i class="{{ section.settings.box1_icon }}"></i>
+      </div>
+      <h3>{{ section.settings.box1_title }}</h3>
+      <p>{{ section.settings.box1_description }}</p>
+    </div>
+    <div class="icon-box">
+      <div class="icon-wrapper">
+        <i class="{{ section.settings.box2_icon }}"></i>
+      </div>
+      <h3>{{ section.settings.box2_title }}</h3>
+      <p>{{ section.settings.box2_description }}</p>
+    </div>
+    <div class="icon-box">
+      <div class="icon-wrapper">
+        <i class="{{ section.settings.box3_icon }}"></i>
+      </div>
+      <h3>{{ section.settings.box3_title }}</h3>
+      <p>{{ section.settings.box3_description }}</p>
+    </div>
+    <div class="icon-box">
+      <div class="icon-wrapper">
+        <i class="{{ section.settings.box4_icon }}"></i>
+      </div>
+      <h3>{{ section.settings.box4_title }}</h3>
+      <p>{{ section.settings.box4_description }}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .icon-boxes-section {
+    padding: 40px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: #333;
+    font-weight: 600;
+  }
+
+  .icon-boxes-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+.icon-box:before {
+  content: " " !important;
+}
+
+  .icon-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 20px;
+    width: 250px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .icon-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  }
+
+  .icon-wrapper {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border-radius: 50%;
+  }
+
+  .icon-box i {
+    font-size: 1.5em;
+    color: #000;
+  }
+
+  .icon-box h3 {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: #333;
+    font-weight: 600;
+  }
+
+  .icon-box p {
+    font-size: 1em;
+    color: #666;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .icon-boxes-container {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .icon-box {
+      width: 100%;
+      max-width: 300px;
+    }
+    
+    .section-title {
+      font-size: 1.5em;
+      margin-bottom: 30px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Icon Boxes",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "What Makes Us Unique?"
+    },
+    {
+      "type": "text",
+      "id": "box1_icon",
+      "label": "Box 1 Icon Class",
+      "info": "Enter Font Awesome icon class (e.g., 'fas fa-box')",
+      "default": "fas fa-box-open"
+    },
+    {
+      "type": "text",
+      "id": "box1_title",
+      "label": "Box 1 Title",
+      "default": "Easy Returns"
+    },
+    {
+      "type": "textarea",
+      "id": "box1_description",
+      "label": "Box 1 Description",
+      "default": "Hassle-free returns for a worry-free purchase."
+    },
+    {
+      "type": "text",
+      "id": "box2_icon",
+      "label": "Box 2 Icon Class",
+      "info": "Enter Font Awesome icon class (e.g., 'fas fa-signal')",
+      "default": "fas fa-tv"
+    },
+    {
+      "type": "text",
+      "id": "box2_title",
+      "label": "Box 2 Title",
+      "default": "Live Shopping & Deals"
+    },
+    {
+      "type": "textarea",
+      "id": "box2_description",
+      "label": "Box 2 Description",
+      "default": "Exclusive discounts & real-time product demos."
+    },
+    {
+      "type": "text",
+      "id": "box3_icon",
+      "label": "Box 3 Icon Class",
+      "info": "Enter Font Awesome icon class (e.g., 'fas fa-globe')",
+      "default": "fas fa-shopping-bag"
+    },
+    {
+      "type": "text",
+      "id": "box3_title",
+      "label": "Box 3 Title",
+      "default": "Multi-Channel Shopping"
+    },
+    {
+      "type": "textarea",
+      "id": "box3_description",
+      "label": "Box 3 Description",
+      "default": "Buy directly from TikTok, Google, Instagram & more."
+    },
+    {
+      "type": "text",
+      "id": "box4_icon",
+      "label": "Box 4 Icon Class",
+      "info": "Enter Font Awesome icon class (e.g., 'fas fa-award')",
+      "default": "fas fa-medal"
+    },
+    {
+      "type": "text",
+      "id": "box4_title",
+      "label": "Box 4 Title",
+      "default": "Top-Tier Quality"
+    },
+    {
+      "type": "textarea",
+      "id": "box4_description",
+      "label": "Box 4 Description",
+      "default": "Only the latest, high-quality, and tested tech."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon Boxes",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

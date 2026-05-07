@@ -1,0 +1,65 @@
+{% comment %}theme-check-disable RemoteAsset{% endcomment %}
+<div class="hidden-seo-section">
+  <div class="seo-toggle-arrow" onclick="this.nextElementSibling.classList.toggle('collapsed')">▼</div>
+  <div class="seo-content {% unless section.settings.expanded_by_default %}collapsed{% endunless %}">
+    {{ section.settings.content }}
+  </div>
+</div>
+
+<style>
+  .hidden-seo-section {
+    position: relative;
+    margin-bottom: 20px;
+    margin-top: -80px;
+  }
+
+  .seo-toggle-arrow {
+    cursor: pointer;
+    display: inline-block;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    transition: transform 0.3s ease;
+    user-select: none;
+    opacity: 0.5;
+  }
+
+  .seo-content {
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    max-height: 9999px;
+  }
+
+  .seo-content.collapsed {
+    max-height: 0;
+  }
+
+  .seo-content.collapsed + .seo-toggle-arrow {
+    transform: rotate(-90deg);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Minimal Hidden SEO",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "SEO Content",
+      "default": "<p>Add your SEO content here</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "expanded_by_default",
+      "label": "Expanded by default",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Minimal Hidden SEO",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

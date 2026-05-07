@@ -1,0 +1,199 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{%- liquid
+  capture title_classes
+    echo 'w720 '
+    if section.settings.alignment == 'center'
+      echo ' text-center align-center'
+    endif
+  endcapture
+-%}
+
+<div class="faq-with-image-section">
+  <div class="faq-with-image-container">
+    <div class="faq-image-column">
+      {% if section.settings.image %}
+        <img src="{{ section.settings.image | image_url: width: 800 }}" 
+             alt="{{ section.settings.image.alt | escape }}" 
+             loading="lazy"
+             width="800"
+             height="{{ 800 | divided_by: section.settings.image.aspect_ratio | round }}"
+             class="faq-side-image">
+      {% endif %}
+    </div>
+    
+    <div class="faq-content-column">
+      {%- if section.settings.title != blank -%}
+        <div class="{{ title_classes }} title-styling">
+          <h2>{{ section.settings.title }}</h2>
+          {% if section.settings.subtitle != blank %}
+            <p class="faq-subtitle">{{ section.settings.subtitle }}</p>
+          {% endif %}
+        </div>
+      {%- endif -%}
+      
+      <div class="accordion-a">
+        {%- for block in section.blocks -%}
+          <details class="block-{{ block.id }}" {{ block.shopify_attributes }}>
+            <summary>
+              <span>{{ forloop.index }}. {{ block.settings.faq_question }}</span>
+            </summary>
+            <div>
+              {%- if block.settings.faq_answer != empty -%}{{ block.settings.faq_answer }}{%- endif -%}
+            </div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .faq-with-image-section {
+    padding: 50px 0;
+    {% if section.settings.background_image %}
+      background-image: url('{{ section.settings.background_image | image_url: width: 2000 }}');
+      background-size: cover;
+      background-position: center;
+    {% endif %}
+  }
+  
+  .faq-with-image-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .faq-image-column {
+    flex: 0 0 50%;
+    padding-right: 30px;
+  }
+  
+  .faq-content-column {
+    flex: 0 0 50%;
+    padding-left: 30px;
+  }
+  
+  .faq-side-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  
+  .faq-subtitle {
+    color: {{ section.settings.subtitle_color }};
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+  
+  @media (max-width: 768px) {
+    .faq-with-image-container {
+      flex-direction: column;
+    }
+    
+    .faq-image-column,
+    .faq-content-column {
+      flex: 1;
+      padding: 0;
+    }
+    
+    .faq-image-column {
+      margin-bottom: 30px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "FAQ with Image",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left Side Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Customer Questions"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subheading Color",
+      "default": "#ff6b6b"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "faq_question",
+          "label": "Question",
+          "default": "Your question here?"
+        },
+        {
+          "type": "richtext",
+          "id": "faq_answer",
+          "label": "Answer",
+          "default": "<p>Your answer here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ with Image",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "faq_question": "Where can I buy fresh halal meat?",
+            "faq_answer": "<p>We offer fresh halal meat at all our locations.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "faq_question": "Do you offer delivery?",
+            "faq_answer": "<p>Yes, we offer delivery within our service areas.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
